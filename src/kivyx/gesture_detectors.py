@@ -42,11 +42,11 @@ type Wow = WindowBase | Widget
 type GestureDetector = Callable[[Wow, MotionEvent], Awaitable[None]]
 
 
-async def immediate(receiver: Wow, touch):
+async def immediate(event_receiver: Wow, touch):
     pass
 
 
-def long_press(receiver: Wow, touch, *, min_duration=LONGPRESS_DURATION):
+def long_press(event_receiver: Wow, touch, *, min_duration=LONGPRESS_DURATION):
     '''
     :param min_duration:
         Minimum duration the ``touch`` must be held for to be recognized as a long press gesture.
@@ -54,12 +54,12 @@ def long_press(receiver: Wow, touch, *, min_duration=LONGPRESS_DURATION):
     return sleep(min_duration)
 
 
-async def horizontal_swipe(receiver: Wow, touch, *, min_distance=SWIPE_DISTANCE):
+async def horizontal_swipe(event_receiver: Wow, touch, *, min_distance=SWIPE_DISTANCE):
     '''
     :param min_distance:
         Minimum distance the ``touch`` must travel in the x direction to be recognized as a swipe gesture.
     '''
-    with event_freq(receiver, "on_touch_move", filter=lambda w, t, touch=touch: t is touch) as on_touch_move:
+    with event_freq(event_receiver, "on_touch_move", filter=lambda w, t, touch=touch: t is touch) as on_touch_move:
         net_distance = 0.
         neg_min = -min_distance
         while neg_min < net_distance < min_distance:
@@ -67,12 +67,12 @@ async def horizontal_swipe(receiver: Wow, touch, *, min_distance=SWIPE_DISTANCE)
             net_distance += touch.dx
 
 
-async def vertical_swipe(receiver: Wow, touch, *, min_distance=SWIPE_DISTANCE):
+async def vertical_swipe(event_receiver: Wow, touch, *, min_distance=SWIPE_DISTANCE):
     '''
     :param min_distance:
         Minimum distance the ``touch`` must travel in the y direction to be recognized as a swipe gesture.
     '''
-    with event_freq(receiver, "on_touch_move", filter=lambda w, t, touch=touch: t is touch) as on_touch_move:
+    with event_freq(event_receiver, "on_touch_move", filter=lambda w, t, touch=touch: t is touch) as on_touch_move:
         net_distance = 0.
         neg_min = -min_distance
         while neg_min < net_distance < min_distance:
