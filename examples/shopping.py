@@ -120,11 +120,7 @@ KV_CODE = r'''
     Label:
         text: "{} ({} yen)".format(root.datum.name, root.datum.price)
 
-<SHShelf@SemiRecycleBehavior+StackLayout>:
-    padding: "10dp"
-    spacing: "10dp"
-    size_hint_min_y: self.minimum_height
-    viewclass: "SHFood"
+<SemiRecycleStackLayout@SemiRecycleBehavior+StackLayout>:
 
 BoxLayout:
     orientation: "vertical"
@@ -142,8 +138,11 @@ BoxLayout:
                 size_hint_y: 1000.
                 do_scroll_x: False
                 vbar_enabled: True
-                SHShelf:
+                SemiRecycleStackLayout:
                     id: shelf
+                    padding: "10dp"
+                    size_hint_min_y: self.minimum_height
+                    viewclass: "SHFood"
         Splitter:
             sizable_from: "left"
             min_size: 100
@@ -160,8 +159,11 @@ BoxLayout:
                     do_scroll_x: False
                     vbar_enabled: True
                     vbar_x: self.width - self.vbar_thickness
-                    SHShelf:
+                    SemiRecycleStackLayout:
                         id: cart
+                        padding: "10dp"
+                        size_hint_min_y: self.minimum_height
+                        viewclass: "SHFood"
     BoxLayout:
         size_hint_y: None
         height: self.minimum_height
