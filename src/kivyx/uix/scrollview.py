@@ -1,6 +1,6 @@
 __all__ = ("KXScrollView", )
 
-from typing import TypedDict
+from typing import TypedDict, Literal
 from functools import partial
 import math
 from contextlib import contextmanager, ExitStack
@@ -11,6 +11,7 @@ from kivy.core.window import Window
 from kivy.uix.widget import Widget
 from kivy.properties import (
     NumericProperty, BooleanProperty, ObjectProperty, ReferenceListProperty, ColorProperty, DictProperty,
+    OptionProperty,
 )
 import asynckivy as ak
 
@@ -78,6 +79,7 @@ class KXScrollView(Widget):
     * When :attr:`do_scroll_y` is False, the content's Y position can be controlled via ``pos_hint``.
     * Nested instances work as expected, avoiding many of the issues present in the original.
     * The content can be scrolled even when it's smaller than the KXScrollView.
+    * :attr:`anchor_x` and :attr:`anchor_y`.
     '''
 
     wheel2velocity_ratio = NumericProperty("800dp")
@@ -104,7 +106,25 @@ class KXScrollView(Widget):
     do_overscroll_y = BooleanProperty(True)
     '''...'''
 
-    content = ObjectProperty(None, allownone=True)
+    anchor_x: Literal["left", "right"] = OptionProperty("left", options=("left", "right"))
+    '''
+    This option is only meaningful when set to "right" and :attr:`do_scroll_x` is True.
+    When this condition is met, KXScrollView behaves as follows:
+
+    * The initial position of the content's right edge is aligned with the right edge of the KXScrollView.
+    * It keeps the distance between its right edge and the content's right edge unchanged when their widths change.
+    '''
+
+    anchor_y: Literal["bottom", "top"] = OptionProperty("bottom", options=("bottom", "top"))
+    '''
+    This option is only meaningful when set to "top" and :attr:`do_scroll_y` is True.
+    When this condition is met, KXScrollView behaves as follows:
+
+    * The initial position of the content's top edge is aligned with the top edge of the KXScrollView.
+    * It keeps the distance between its top edge and the content's top edge unchanged when their heights change.
+    '''
+
+    content: Widget | None = ObjectProperty(None, allownone=True)
     '''(read-only)'''
 
     content_x = NumericProperty()
@@ -216,6 +236,8 @@ class KXScrollView(Widget):
         f("do_scroll_y", t)
         f("do_overscroll_x", t)
         f("do_overscroll_y", t)
+        f("anchor_x", t)
+        f("anchor_y", t)
         f("hbar_enabled", t)
         f("vbar_enabled", t)
 
@@ -242,11 +264,25 @@ class KXScrollView(Widget):
             self.hbar_length = self.vbar_length = 0.
             prev_content = self.content
             self.content = c = self.children[0]
+            do_scroll_x = self.do_scroll_x
+            do_scroll_y = self.do_scroll_y
+
             if prev_content is not c:
-                self._content_x = self._content_y = c.x = c.y = 0.
+                content_x = content_y = 0.
+                if do_scroll_x and self.anchor_x == "right":
+                    content_x = self.width - c.width
+                if do_scroll_y and self.anchor_y == "top":
+                    content_y = self.height - c.height
+                self.content_x = self._content_x = content_x
+                self.content_y = self._content_y = content_y
+
+            if do_scroll_x and self.anchor_x == "right":
+                ec(self._keep_distance_between_right_edges(c))
+            if do_scroll_y and self.anchor_y == "top":
+                ec(self._keep_distance_between_top_edges(c))
 
             ec(self._keep_updating_content_size_from_hint(c))
-            if self.do_scroll_x:
+            if do_scroll_x:
                 ec(self._keep_updating_bounds_x(c))
                 if self.do_overscroll_x:
                     ec(ak.sync_attr((self, "_content_x"), (self, "content_x")))
@@ -261,7 +297,7 @@ class KXScrollView(Widget):
                     ec(self._keep_updating_hbar_x())
             else:
                 ec(self._keep_updating_content_x_from_hint(c))
-            if self.do_scroll_y:
+            if do_scroll_y:
                 ec(self._keep_updating_bounds_y(c))
                 if self.do_overscroll_y:
                     ec(ak.sync_attr((self, "_content_y"), (self, "content_y")))
@@ -852,6 +888,58 @@ class KXScrollView(Widget):
             yield
         finally:
             self.unbind(content_y=f, _content2vbar_ratio=f)
+
+    @staticmethod
+    def _increase_content_x_by_the_amount_the_self_width_increases(self, width):
+        self._content_x += width - self._prev_width
+        self._prev_width = width
+
+    def _decrease_content_x_by_the_amount_the_content_width_increases(self, content, width):
+        self._content_x -= width - self._prev_content_width
+        self._prev_content_width = width
+
+    @contextmanager
+    def _keep_distance_between_right_edges(self, content):
+        '''
+        Keeps the distance between `self.right` and `content.right` unchanged when their widths change.
+        '''
+        self._prev_width = self.width
+        self._prev_content_width = content.width
+        f1 = self._increase_content_x_by_the_amount_the_self_width_increases
+        f2 = self._decrease_content_x_by_the_amount_the_content_width_increases
+        try:
+            self.bind(width=f1)
+            content.bind(width=f2)
+            yield
+        finally:
+            self.unbind(width=f1)
+            content.unbind(width=f2)
+
+    @staticmethod
+    def _increase_content_y_by_the_amount_the_self_height_increases(self, height):
+        self._content_y += height - self._prev_height
+        self._prev_height = height
+
+    def _decrease_content_y_by_the_amount_the_content_height_increases(self, content, height):
+        self._content_y -= height - self._prev_content_height
+        self._prev_content_height = height
+
+    @contextmanager
+    def _keep_distance_between_top_edges(self, content):
+        '''
+        Keeps the distance between `self.top` and `content.top` unchanged when their heights change.
+        '''
+        self._prev_height = self.height
+        self._prev_content_height = content.height
+        f1 = self._increase_content_y_by_the_amount_the_self_height_increases
+        f2 = self._decrease_content_y_by_the_amount_the_content_height_increases
+        try:
+            self.bind(height=f1)
+            content.bind(height=f2)
+            yield
+        finally:
+            self.unbind(height=f1)
+            content.unbind(height=f2)
 
 
 def _calc_velocity_needed_to_cover_distance(distance, friction, std_dt):
