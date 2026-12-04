@@ -19,7 +19,7 @@ def test__triple_tap__max_count_2(kivy_runner):
     event_log = []
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     w = tree.ids.target
     with closing(ak.start(enable_multi_tap_gesture_recognition(
         w, max_count=2, max_time_interval=0.3, on_multi_tap=lambda *args: event_log.extend(args),
@@ -36,7 +36,7 @@ def test__triple_tap__max_count_2(kivy_runner):
         t3.touch_down()
         t3.touch_up()
         assert event_log == [w, 2, [t1, t2]]
-        kr.advance_a_frame(dt=0.4)  # Let the timer expire
+        kr.advance_frame(dt=0.4)  # Let the timer expire
         assert event_log == [w, 2, [t1, t2], w, 1, [t3]]  # 3rd tap is treated as a separate multi-tap.
 
 
@@ -45,7 +45,7 @@ def test__double_tap__max_count_3(kivy_runner):
     event_log = []
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     w = tree.ids.target
     with closing(ak.start(enable_multi_tap_gesture_recognition(
         w, max_count=3, max_time_interval=0.3, on_multi_tap=lambda *args: event_log.extend(args),
@@ -58,7 +58,7 @@ def test__double_tap__max_count_3(kivy_runner):
         t2.touch_down()
         t2.touch_up()
         assert event_log == []  # Still empty because the recognizer is waiting for 3rd tap
-        kr.advance_a_frame(dt=0.4)  # Let the timer expire
+        kr.advance_frame(dt=0.4)  # Let the timer expire
         assert event_log == [w, 2, [t1, t2]]
 
 
@@ -67,14 +67,14 @@ def test_simultaneous_touches(kivy_runner):
     event_log = []
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     w = tree.ids.target
     with closing(ak.start(enable_multi_tap_gesture_recognition(
         w, max_count=2, max_time_interval=0.3, on_multi_tap=lambda *args: event_log.extend(args),
     ))):
         t1 = UnitTestTouch(50, 50)
         t1.touch_down()
-        kr.advance_a_frame(dt=0.1)
+        kr.advance_frame(dt=0.1)
         t2 = UnitTestTouch(50, 50)
         t2.touch_down()
         t1.touch_up()
@@ -82,5 +82,5 @@ def test_simultaneous_touches(kivy_runner):
         t2.touch_up()
         assert event_log == [w, 2, [t1, t2]]
         event_log.clear()
-        kr.advance_a_frame(dt=0.4)  # Let the timer expire
+        kr.advance_frame(dt=0.4)  # Let the timer expire
         assert event_log == []

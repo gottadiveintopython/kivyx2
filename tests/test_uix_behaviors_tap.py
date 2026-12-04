@@ -21,7 +21,7 @@ def test_initial_state_of_target_widget(kivy_runner):
     kr = kivy_runner
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     w = tree.ids.target
     assert w.pos == [0, 0]
     assert w.size == [100, 100]
@@ -33,7 +33,7 @@ def test__inside_touch_down__inside_touch_up(kivy_runner, track_multiple_touches
     tap_event = ak.StatefulEvent()
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     w = tree.ids.target
     with closing(ak.start(enable_tap_gesture_recognition(
             w, on_tap=tap_event.fire, track_multiple_touches=track_multiple_touches))):
@@ -52,7 +52,7 @@ def test__inside_touch_down__outside_touch_up(kivy_runner, track_multiple_touche
     tap_event = ak.StatefulEvent()
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     w = tree.ids.target
     with closing(ak.start(enable_tap_gesture_recognition(
             w, on_tap=tap_event.fire, track_multiple_touches=track_multiple_touches))):
@@ -72,7 +72,7 @@ def test__outside_touch_down__inside_touch_up(kivy_runner, track_multiple_touche
     tap_event = ak.StatefulEvent()
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     w = tree.ids.target
     with closing(ak.start(enable_tap_gesture_recognition(
             w, on_tap=tap_event.fire, track_multiple_touches=track_multiple_touches))):
@@ -92,7 +92,7 @@ def test__outside_touch_down__outside_touch_up(kivy_runner, track_multiple_touch
     tap_event = ak.StatefulEvent()
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     w = tree.ids.target
     with closing(ak.start(enable_tap_gesture_recognition(
             w, on_tap=tap_event.fire, track_multiple_touches=track_multiple_touches))):
@@ -110,7 +110,7 @@ def test__multi_touch(kivy_runner, track_multiple_touches):
     event_log = []
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     w = tree.ids.target
     with closing(ak.start(enable_tap_gesture_recognition(
             w, on_tap=lambda *args: event_log.extend(args), track_multiple_touches=track_multiple_touches))):
@@ -151,7 +151,7 @@ def test__overlap(kivy_runner, consume_touch, track_multiple_touches):
                 size: 100, 100
         '''))
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     top = tree.ids.top
     bottom = tree.ids.bottom
     with (

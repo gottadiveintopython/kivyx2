@@ -19,10 +19,9 @@ class KivyRunner:
     window: object = None
     current_time: float = 0.0
 
-    def advance_a_frame(self, *, dt=0.1) -> None:
+    def advance_frame(self, *, dt=0.1) -> None:
         self.current_time += dt
         self.eventloop.idle()
-    advance_frame = advance_a_frame
 
 
 @pytest.fixture()
