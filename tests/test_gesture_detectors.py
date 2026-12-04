@@ -19,7 +19,7 @@ def get_detector(name):
 
 @pytest.mark.parametrize("name", names_of_regular_detectors)
 def test_rightward_swipe(kivy_runner, name):
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     t = UnitTestTouch(0, 0)
     t.touch_down()
     task = ak.start(get_detector(name)(kivy_runner.window, t))
@@ -34,7 +34,7 @@ def test_rightward_swipe(kivy_runner, name):
 
 @pytest.mark.parametrize("name", names_of_regular_detectors)
 def test_leftward_swipe(kivy_runner, name):
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     t = UnitTestTouch(0, 0)
     t.touch_down()
     task = ak.start(get_detector(name)(kivy_runner.window, t))
@@ -49,7 +49,7 @@ def test_leftward_swipe(kivy_runner, name):
 
 @pytest.mark.parametrize("name", names_of_regular_detectors)
 def test_upward_swipe(kivy_runner, name):
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     t = UnitTestTouch(0, 0)
     t.touch_down()
     task = ak.start(get_detector(name)(kivy_runner.window, t))
@@ -64,7 +64,7 @@ def test_upward_swipe(kivy_runner, name):
 
 @pytest.mark.parametrize("name", names_of_regular_detectors)
 def test_downward_swipe(kivy_runner, name):
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     t = UnitTestTouch(0, 0)
     t.touch_down()
     task = ak.start(get_detector(name)(kivy_runner.window, t))
@@ -79,7 +79,7 @@ def test_downward_swipe(kivy_runner, name):
 
 @pytest.mark.parametrize("name", names_of_regular_detectors)
 def test_upward_then_rightward_swipe(kivy_runner, name):
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     t = UnitTestTouch(0, 0)
     t.touch_down()
     task = ak.start(get_detector(name)(kivy_runner.window, t))
@@ -94,14 +94,14 @@ def test_upward_then_rightward_swipe(kivy_runner, name):
 
 @pytest.mark.parametrize("name", names_of_regular_detectors)
 def test_long_press(kivy_runner, name):
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     t = UnitTestTouch(0, 0)
     t.touch_down()
     task = ak.start(get_detector(name)(kivy_runner.window, t))
-    kivy_runner.advance_a_frame(dt=0.01)
+    kivy_runner.advance_frame(dt=0.01)
     assert not task.cancelled
     assert not task.finished
-    kivy_runner.advance_a_frame(dt=1.00)
+    kivy_runner.advance_frame(dt=1.00)
     assert not task.cancelled
     assert task.finished is (name == "long_press")
     task.cancel()
@@ -111,18 +111,18 @@ def test_race(kivy_runner):
     from asynckivy import TaskState as TS
     from kivyx.gesture_detectors import long_press, horizontal_swipe
     kr = kivy_runner
-    kr.advance_a_frame()
+    kr.advance_frame()
     t = UnitTestTouch(0, 0)
     t.touch_down()
     task = ak.start(ak.wait_any(
         long_press(kr.window, t, min_duration=1.0),
         horizontal_swipe(kr.window,t, min_distance=20),
     ))
-    kr.advance_a_frame(dt=0.1)
+    kr.advance_frame(dt=0.1)
     assert task.state is TS.STARTED
     t.touch_move(10, 0)
     assert task.state is TS.STARTED
-    kr.advance_a_frame(dt=0.1)
+    kr.advance_frame(dt=0.1)
     assert task.state is TS.STARTED
     t.touch_move(30, 0)
     assert task.finished

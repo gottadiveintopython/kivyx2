@@ -33,7 +33,7 @@ def test_initial_state_of_widget_tree(kivy_runner):
     kr = kivy_runner
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     l = tree.ids.layout
     assert l.pos == [0, 0]
     assert l.size == [400, 400]
@@ -51,7 +51,7 @@ def test_a_touch_travels_less_than_swipe_distance(kivy_runner, for_children):
     kr = kivy_runner
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     layout = tree.ids.layout
     if for_children:
         coro = enable_swipe2delete_for_children(layout)
@@ -72,7 +72,7 @@ def test_a_touch_travels_more_than_swipe_distance_and_less_than_delete_distance(
     kr = kivy_runner
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     layout = tree.ids.layout
     if for_children:
         coro = enable_swipe2delete_for_children(layout, delete_distance=200)
@@ -93,7 +93,7 @@ def test_a_touch_travels_more_than_delete_distance(kivy_runner, for_children):
     kr = kivy_runner
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     layout = tree.ids.layout
     if for_children:
         coro = enable_swipe2delete_for_children(layout, delete_distance=200)
@@ -116,7 +116,7 @@ def test_a_touch_travels_more_than_delete_distance_perpendicular_to_swipe_direct
     kr = kivy_runner
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     layout = tree.ids.layout
     if for_children:
         coro = enable_swipe2delete_for_children(layout, delete_distance=200)
@@ -139,7 +139,7 @@ def test_multiple_touches_try_to_swipe_the_same_widget(kivy_runner, for_children
     kr = kivy_runner
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     layout = tree.ids.layout
     if for_children:
         coro = enable_swipe2delete_for_children(layout, delete_distance=200, track_multiple_touches=True)
@@ -172,7 +172,7 @@ def test_simultaneous_swipe2delete(kivy_runner):
     kr = kivy_runner
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     layout = tree.ids.layout
     children = layout.children
     ongoing_ones = get_active_swipe2deletes
@@ -212,7 +212,7 @@ def test_cancel(kivy_runner):
     kr = kivy_runner
     tree = kr.builder.load_string(KV)
     kr.window.add_widget(tree)
-    kr.advance_a_frame()
+    kr.advance_frame()
     layout = tree.ids.layout
     children = layout.children
     ongoing_ones = get_active_swipe2deletes

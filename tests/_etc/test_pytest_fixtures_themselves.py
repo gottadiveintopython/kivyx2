@@ -17,7 +17,7 @@ def test_clock(kivy_runner):
     call_log = []
     kr.clock.schedule_once(call_log.append, 1)
     assert call_log == []
-    kr.advance_a_frame(dt=0.7)
+    kr.advance_frame(dt=0.7)
     assert call_log == []
-    kr.advance_a_frame(dt=0.7)
+    kr.advance_frame(dt=0.7)
     assert call_log == approx([1.4])

@@ -19,7 +19,7 @@ def test_zero_sized_content(kivy_runner):
             size_hint: None, None
             size: 0, 0
     """))
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     assert sv.size == [100, 100]
     assert sv.content.size == [0, 0]
     assert sv.content_min_x == 0
@@ -36,7 +36,7 @@ def test_zero_sized_scrollview(kivy_runner):
             size_hint: None, None
             size: 100, 100
     """))
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     assert sv.size == [0, 0]
     assert sv.content.size == [100, 100]
     assert sv.content_min_x == -100
@@ -53,7 +53,7 @@ def test_zero_sized_scrollview_and_content(kivy_runner):
             size_hint: None, None
             size: 0, 0
     """))
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     assert sv.size == [0, 0]
     assert sv.content.size == [0, 0]
     assert sv.content_min_x == 0
@@ -70,8 +70,8 @@ def test_same_sized_scrollview_and_content(kivy_runner, size):
             size_hint: 1, 1
     """))
     sv.size = size
-    kivy_runner.advance_a_frame()
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
+    kivy_runner.advance_frame()
     assert sv.size == list(size)
     assert sv.content.size == list(size)
     assert sv.content_min_x == 0
@@ -85,7 +85,7 @@ def test_scroll_to_content_itself(kivy_runner):
     KXScrollView:
         Widget:
     """))
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     with pytest.raises(ValueError):
         sv.scroll_to_widget(sv.content)
 
@@ -95,6 +95,6 @@ def test_scroll_to_scrollview_itself(kivy_runner):
     KXScrollView:
         Widget:
     """))
-    kivy_runner.advance_a_frame()
+    kivy_runner.advance_frame()
     with pytest.raises(ValueError):
         sv.scroll_to_widget(sv)
