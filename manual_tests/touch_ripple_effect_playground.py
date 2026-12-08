@@ -72,12 +72,6 @@ BoxLayout:
             max: 400
             step: 1
             value: 0
-        HSep:
-        Label:
-            text: "allow_multiple"
-            color: 0, 1, 0, 1
-        Switch:
-            id: allow_multiple
     VSep:
     BoxLayout:
         orientation: "vertical"
@@ -106,7 +100,7 @@ class SampleApp(App):
         reset_event = ak.Event()
         params = inspect.signature(enable_touch_ripple_effect).parameters
         ids = self.root.ids
-        for name in ("clip_to_bounds", "allow_multiple"):
+        for name in ("clip_to_bounds", ):
             ids[name].active = params[name].default
             ids[name].bind(active=reset_event.fire)
         for name in ("initial_size", "growth_duration", "fadeout_duration"):
@@ -126,7 +120,6 @@ class SampleApp(App):
                 s(reset_event.wait(), close_on_finish=True)
                 params = OptionalParams(
                     clip_to_bounds=ids["clip_to_bounds"].active,
-                    allow_multiple=ids["allow_multiple"].active,
                     initial_size=ids["initial_size"].value,
                     growth_duration=ids["growth_duration"].value,
                     fadeout_duration=ids["fadeout_duration"].value,
