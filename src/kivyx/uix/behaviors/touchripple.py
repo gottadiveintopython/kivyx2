@@ -4,7 +4,7 @@ from typing import TypedDict
 from collections.abc import Callable, Sequence
 from functools import partial
 import math
-from contextlib import closing, ExitStack
+from contextlib import ExitStack
 
 from kivy.metrics import dp
 from kivy.utils import get_color_from_hex
@@ -15,7 +15,7 @@ from kivy.graphics import (
 from kivy.input.motionevent import MotionEvent
 from kivy.uix.widget import Widget
 import asynckivy as ak
-from asynckivy import anim_attrs, wait_any, start
+from asynckivy import anim_attrs, open_nursery
 
 from kivyx.touch_filters import is_colliding_and_not_wheel
 
@@ -57,7 +57,7 @@ async def enable_touch_ripple_effect(
 
     :param relative_coordinates:
         Must be set to True if the widget uses relative coordinates
-        (e.g. :class:`~kivy.uix.relativelayout.RelativeLayout`, :class:`~kivy.uix.scatter.Scatter`).
+        (e.g. :class:`~kivy.uix.relativelayout.RelativeLayout`).
 
     :param clip_to_bounds:
         Whether ripples are clipped to the widget's bounding box. You may want to set this to False
@@ -110,8 +110,7 @@ async def enable_touch_ripple_effect(
             add(StencilPop())
             stack.enter_context(ak.sync_attr((widget, "size"), (bbox, "size")))
             if not relative_coordinates:
-                bbox.pos = widget.pos
-                stack.enter_context(ak.sync_attr((widget, "pos"), (bbox, "pos")))
+                stack.enter_context(ak.sync_attr((widget, "pos"), (bbox, "pos"), eager=True))
         widget.canvas.after.insert(0, root_pane)
         stack.callback(widget.canvas.after.remove, root_pane)
 
@@ -129,7 +128,7 @@ async def enable_touch_ripple_effect(
             fadeout_on_exclusive_access,
         )
         if allow_multiple:
-            async with ak.open_nursery() as nursery:
+            async with open_nursery() as nursery:
                 while True:
                     __, touch = await on_touch_down()
                     nursery.start(spawn_ripple(touch))
@@ -165,19 +164,19 @@ async def _spawn_ripple(
         if final_diameter is None:
             final_radius = _calc_enclosing_circle_radius(touch.opos, widget)
             final_diameter = final_radius * 2.
-        with closing(start(anim_attrs(
-            ellipse,
-            size=(final_diameter, final_diameter, ),
-            pos=(cx - final_radius, cy - final_radius),
-            duration=growth_duration,
-            transition=growth_curve,
-        ))):
-            await wait_any(
-                ud["kivyx_touch_up"].wait(),
-                ud["kivyx_abandon"].wait(),
-                ud["kivyx_exclusive_access"].wait_for_someone_to_claim() if \
-                    fadeout_on_exclusive_access else ak.sleep_forever(),
-            )
+        async with open_nursery() as nursery:
+            s = nursery.start
+            s(anim_attrs(
+                ellipse,
+                size=(final_diameter, final_diameter, ),
+                pos=(cx - final_radius, cy - final_radius),
+                duration=growth_duration,
+                transition=growth_curve,
+            ))
+            s(ud["kivyx_touch_up"].wait(), close_on_finish=True)
+            s(ud["kivyx_abandon"].wait(), close_on_finish=True)
+            if fadeout_on_exclusive_access:
+                s(ud["kivyx_exclusive_access"].wait_for_someone_to_claim(), close_on_finish=True)
         await anim_attrs(color, a=0, duration=fadeout_duration, transition=fadeout_curve)
     finally:
         ripple_pane.remove(ig)
