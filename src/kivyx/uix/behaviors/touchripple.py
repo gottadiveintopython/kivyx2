@@ -26,7 +26,6 @@ class OptionalParams(TypedDict):
     """
     relative_coordinates: bool
     clip_to_bounds: bool
-    allow_multiple: bool
     initial_size: float
     final_size: float | None
     growth_duration: float
@@ -42,7 +41,6 @@ async def enable_touch_ripple_effect(
     relative_coordinates=False,
     clip_to_bounds=True,
     touch_filter: Callable[[Widget, MotionEvent], bool]=is_colliding_and_not_wheel,
-    allow_multiple=True,
     initial_size=dp(20),
     final_size: float | None=None,
     growth_duration=.3,
@@ -66,9 +64,6 @@ async def enable_touch_ripple_effect(
     :param touch_filter:
         Any touch whose ``on_touch_down`` event does not pass this filter is ignored.
         Defaults to :func:`~kivyx.touch_filters.is_colliding_and_not_wheel`.
-
-    :param allow_multiple:
-        Whether multiple ripples can be shown simultaneously via multi-touch.
 
     :param initial_size:
         The initial diameter from which ripples grow. Defaults to ``dp(20)``.
@@ -127,15 +122,10 @@ async def enable_touch_ripple_effect(
             get_color_from_hex(color) if isinstance(color, str) else color,
             fadeout_on_exclusive_access,
         )
-        if allow_multiple:
-            async with open_nursery() as nursery:
-                while True:
-                    __, touch = await on_touch_down()
-                    nursery.start(spawn_ripple(touch))
-        else:
+        async with open_nursery() as nursery:
             while True:
                 __, touch = await on_touch_down()
-                await spawn_ripple(touch)
+                nursery.start(spawn_ripple(touch))
 
 
 async def _spawn_ripple(

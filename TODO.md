@@ -11,6 +11,11 @@
 
 - Needs unit tests
 
+# Touch Ripple Effect
+
+- Revive the `allow_multiple` parameter when coming up with a clean implementation.
+  - `allow_multiple` が偽の時、指を離して波紋が消えている最中にまた指を置いた際に次の波紋が出るようにしたいが、それを**綺麗**に実装する方法が思いつかない。
+
 # etc
 
 - ~~`drag_timeout` や `scroll_distance` の初期値を格納するmoduleを作る。~~
