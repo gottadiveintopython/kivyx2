@@ -1,6 +1,5 @@
-=============
-Touch Ripple
-=============
+=====================
+Touch Ripple Effect
+=====================
 
 .. automodule:: kivyx.uix.behaviors.touchripple
-    :show-inheritance:

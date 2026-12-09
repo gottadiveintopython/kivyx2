@@ -33,7 +33,7 @@ class OptionalParams(TypedDict):
     growth_curve: str
     fadeout_curve: str
     color: str | Sequence[float]
-    fadeout_on_exclusive_access: bool
+    fadeout_on_claim: bool
 
 
 async def enable_touch_ripple_effect(
@@ -48,7 +48,7 @@ async def enable_touch_ripple_effect(
     growth_curve="linear",
     fadeout_curve="linear",
     color: str | Sequence[float]="#FFFFFF44",
-    fadeout_on_exclusive_access=True,
+    fadeout_on_claim=True,
 ):
     '''
     Enables the touch ripple effect for a widget until the returned coroutine is cancelled.
@@ -87,7 +87,7 @@ async def enable_touch_ripple_effect(
     :param color:
         The color of the ripples. Can be a hex string or an RGBA sequence.
 
-    :param fadeout_on_exclusive_access:
+    :param fadeout_on_claim:
         If set to True (the default), ripples begin fading out when exclusive access to their corresponding
         touches is claimed. If set to False, ripples begin fading out only when their corresponding touches end.
     '''
@@ -106,6 +106,7 @@ async def enable_touch_ripple_effect(
             stack.enter_context(ak.sync_attr((widget, "size"), (bbox, "size")))
             if not relative_coordinates:
                 stack.enter_context(ak.sync_attr((widget, "pos"), (bbox, "pos"), eager=True))
+        # widgetがKv言語にてstencilを使用している場合にその範囲内で描画したいのでこの位置に挿入
         widget.canvas.after.insert(0, root_pane)
         stack.callback(widget.canvas.after.remove, root_pane)
 
@@ -120,7 +121,7 @@ async def enable_touch_ripple_effect(
             initial_size, initial_size / 2,
             final_size, None if final_size is None else (final_size / 2.),
             get_color_from_hex(color) if isinstance(color, str) else color,
-            fadeout_on_exclusive_access,
+            fadeout_on_claim,
         )
         async with open_nursery() as nursery:
             while True:
@@ -137,7 +138,7 @@ async def _spawn_ripple(
     initial_diameter, initial_radius,
     final_diameter, final_radius,
     color,
-    fadeout_on_exclusive_access,
+    fadeout_on_claim,
     touch,
 ):
     cx, cy = widget.to_local(*touch.opos)  # center of the ripple
@@ -165,7 +166,7 @@ async def _spawn_ripple(
             ))
             s(ud["kivyx_touch_up"].wait(), close_on_finish=True)
             s(ud["kivyx_abandon"].wait(), close_on_finish=True)
-            if fadeout_on_exclusive_access:
+            if fadeout_on_claim:
                 s(ud["kivyx_exclusive_access"].wait_for_someone_to_claim(), close_on_finish=True)
         await anim_attrs(color, a=0, duration=fadeout_duration, transition=fadeout_curve)
     finally:
