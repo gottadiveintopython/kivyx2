@@ -28,7 +28,8 @@ class EventDispatcher:
 
 - ~~Add a Kivy 3.0.0 `ButtonBehavior` equivalent.~~
 - Add `enable_touch_highlight_effect`
-- Rename `KXButton` to `KXRippleButton`, and add no-ripple `KXButton`
+- ~~Rename `KXButton` to `KXRippleButton`, and add no-ripple `KXButton`~~
+- Add `Splitter`
 - Look into `kivy.eventmanager` and use it if appropriate.
 - Add `Carousel`.
 - Properly document `CancellableTimer`
