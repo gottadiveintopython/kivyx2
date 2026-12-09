@@ -12,6 +12,7 @@ from kivyx.gesture_detectors import detectors as gesture_detectors
 def install_on_factory(factory):
     r = factory.register
     r("KXButton", module="kivyx.uix.button")
+    r("KXRippleButton", module="kivyx.uix.button")
     r("KXDrawer", module="kivyx.uix.drawer")
     r("KXDrawerTab", module="kivyx.uix.drawer")
     r("KXScrollView", module="kivyx.uix.scrollview")
