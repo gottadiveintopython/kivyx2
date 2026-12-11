@@ -1,4 +1,4 @@
-from typing import Literal, Any
+from typing import Literal, Any, TypeAlias
 from collections.abc import Sequence, Callable
 from functools import partial
 from contextlib import ExitStack, nullcontext
@@ -14,9 +14,9 @@ from kivyx.utils import noop
 from kivyx.touch_filters import is_colliding_and_not_wheel
 from ._common import DragTags, DEFAULT_DRAG_TAGS
 
-type DragResult = Literal["succeeded", "failed", "cancelled"]
-type OnDragStart = Callable[[Widget, MotionEvent, DragTags], Any]
-type OnDragEnd = Callable[[Widget, MotionEvent, DragTags, DragResult], Any]
+DragResult: TypeAlias = Literal["succeeded", "failed", "cancelled"]
+OnDragStart: TypeAlias = Callable[[Widget, MotionEvent, DragTags], Any]
+OnDragEnd: TypeAlias = Callable[[Widget, MotionEvent, DragTags, DragResult], Any]
 
 
 async def perform_drag(widget, touch, *, drag_tags: DragTags=DEFAULT_DRAG_TAGS, include_pre_drag_distance=True):

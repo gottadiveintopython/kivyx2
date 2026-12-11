@@ -27,6 +27,7 @@ __all__ = (
     "long_press",
     "vertical_swipe",
 )
+from typing import TypeAlias
 from collections.abc import Callable, Awaitable
 from os import environ
 
@@ -38,8 +39,8 @@ from asynckivy import sleep, event_freq
 
 LONGPRESS_DURATION = float(environ.get("KIVYX_LONGPRESS_DURATION", 0.2))
 SWIPE_DISTANCE = float(environ.get("KIVYX_SWIPE_DISTANCE", dp(20)))
-type Wow = WindowBase | Widget
-type GestureDetector = Callable[[Wow, MotionEvent], Awaitable[None]]
+Wow: TypeAlias = WindowBase | Widget
+GestureDetector: TypeAlias = Callable[[Wow, MotionEvent], Awaitable[None]]
 
 
 async def immediate(event_receiver: Wow, touch):

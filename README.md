@@ -4,6 +4,8 @@ There is a long-standing issue in Kivy related to touch handling,
 referred to as "The MotionEvent Dispatching Problem" in [Future_of_Kivy_rev1_draft.pdf](./Future_of_Kivy_rev1_draft.pdf).
 Kivyx2 is a proof of concept demonstrating a solution to this problem.
 
+[Video footages](https://youtube.com/playlist?list=PLNdhqAjzeEGjWwmitI36h_aGa21Y5MpC4) (May differ from the current state)
+
 <!--
 ## For those who want to read the PDF
 
@@ -67,6 +69,7 @@ You should expect that widgets following Kivy's standard convention for handling
 
 ## Tested on
 
+- CPython 3.11 + Kivy 2.3
 - CPython 3.12 + Kivy 2.3
 - CPython 3.13 + Kivy 2.3
 - CPython 3.14 + Kivy 2.3
