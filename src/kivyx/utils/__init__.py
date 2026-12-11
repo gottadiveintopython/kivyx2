@@ -8,7 +8,7 @@ from collections.abc import Reversible
 from collections import deque
 from copy import deepcopy
 from contextlib import asynccontextmanager, ExitStack, contextmanager
-from typing import Union
+from typing import Union, TypeAlias
 
 from kivy.clock import Clock
 from kivy.base import EventLoop
@@ -16,7 +16,7 @@ from kivy.core.window import Window, WindowBase
 from kivy.uix.widget import Widget
 import asynckivy as ak
 
-type Wow = WindowBase | Widget
+Wow: TypeAlias = WindowBase | Widget
 
 
 def noop(*args, **kwargs):
