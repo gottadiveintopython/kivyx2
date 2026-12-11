@@ -1,6 +1,6 @@
-__all__ = ("KXScrollView", )
+__all__ = ("KXScrollView", "OverscrollPolicy", )
 
-from typing import TypedDict, Literal
+from typing import TypedDict, Literal, TypeAlias
 from functools import partial
 import math
 from contextlib import contextmanager, ExitStack
@@ -20,6 +20,13 @@ from kivyx.touch_filters import is_opos_colliding
 
 VERTICAL_DIRECTIONS = ("up", "down")
 POSITIVE_DIRECTIONS = ("up", "right")
+
+OverscrollPolicy: TypeAlias = Literal["disallow", "bounce-back", "limitless"]
+'''
+* "disallow" - Equivalent to :class:`~kivy.effects.scroll.ScrollEffect`
+* "bounce-back" - Equivalent to :class:`~kivy.effects.dampedscroll.DampedScrollEffect`
+* "limitless"
+'''
 
 class KineticParams(TypedDict):
     friction: float
@@ -100,10 +107,12 @@ class KXScrollView(Widget):
     do_scroll_y = BooleanProperty(True)
     ''' :attr:`kivy.uix.scrollview.ScrollView.do_scroll_y` '''
 
-    do_overscroll_x = BooleanProperty(True)
+    overscroll_policy_x: OverscrollPolicy = OptionProperty(
+        "bounce-back", options=("disallow", "bounce-back", "limitless"))
     '''...'''
 
-    do_overscroll_y = BooleanProperty(True)
+    overscroll_policy_y: OverscrollPolicy = OptionProperty(
+        "bounce-back", options=("disallow", "bounce-back", "limitless"))
     '''...'''
 
     anchor_x: Literal["left", "right"] = OptionProperty("left", options=("left", "right"))
@@ -150,7 +159,7 @@ class KXScrollView(Widget):
     content_max_y = NumericProperty()
     '''(read-only) The higher bound of the content's Y position relative to the KXScrollView.'''
 
-    # These can be unfinalized values that may exceed the bounds.
+    # These can be unfinalized values.
     _content_x = NumericProperty()
     _content_y = NumericProperty()
 
@@ -234,8 +243,8 @@ class KXScrollView(Widget):
         f("children", t)
         f("do_scroll_x", t)
         f("do_scroll_y", t)
-        f("do_overscroll_x", t)
-        f("do_overscroll_y", t)
+        f("overscroll_policy_x", t)
+        f("overscroll_policy_y", t)
         f("anchor_x", t)
         f("anchor_y", t)
         f("hbar_enabled", t)
