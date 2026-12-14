@@ -69,7 +69,6 @@ You should expect that widgets following Kivy's standard convention for handling
 
 ## Tested on
 
-- CPython 3.11 + Kivy 2.3
 - CPython 3.12 + Kivy 2.3
 - CPython 3.13 + Kivy 2.3
 - CPython 3.14 + Kivy 2.3
