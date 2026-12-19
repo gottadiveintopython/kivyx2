@@ -4,7 +4,7 @@ __all__ = (
     "compute_velocity", "record_touch_movement",
 )
 
-from collections.abc import Reversible
+from collections.abc import Iterable
 from collections import deque
 from copy import deepcopy
 from contextlib import asynccontextmanager, ExitStack, contextmanager
@@ -178,7 +178,7 @@ def record_touch_movement(event_receiver: Wow, touch, *, limit: int | None=None,
     .. code-block::
 
         with record_touch_movement(widget, touch) as records:
-            # records will contain tuples of (time, dx, dy) for each movement of the touch
+            # records will contain tuples of (time, x, y) for each movement of the touch
 
     :param event_receiver:
         The Widget or WindowBase instance to be used to receive ``on_touch_move`` events.
@@ -196,11 +196,11 @@ def record_touch_movement(event_receiver: Wow, touch, *, limit: int | None=None,
     '''
     records = [] if limit is None else deque(maxlen=limit)
     if include_initial:
-        records.append((touch.time_update, touch.dx, touch.dy))
+        records.append((touch.time_update, touch.x, touch.y))
 
     def on_touch_move(w, t, append=records.append, touch=touch):
         if t is touch:
-            append((touch.time_update, touch.dx, touch.dy))
+            append((touch.time_update, touch.x, touch.y))
     bind_id = event_receiver.fbind("on_touch_move", on_touch_move)
     try:
         yield records
@@ -209,7 +209,7 @@ def record_touch_movement(event_receiver: Wow, touch, *, limit: int | None=None,
 
 
 def compute_velocity(
-    movement_records: Reversible[tuple[float, float, float]],
+    movement_records: Iterable[tuple[float, float, float]],
     *, time_window=1 / 6, fallback=(0., 0.),
 ) -> tuple[float, float]:
     '''
@@ -222,35 +222,28 @@ def compute_velocity(
         velocity_x, velocity_y = compute_velocity(records)
 
     :param movement_records:
-        Movement records in chronological order, each consisting of ``(time, dx, dy)``.
+        Movement records in chronological order, each consisting of ``(time, x, y)``.
 
     :param time_window:
         The maximum time interval (in seconds) to consider for computing the velocity.
         Only records within this time window from the most recent record are used.
-    '''
-    # 移動量と経過時間から速度を求めるだけの単純な計算に思えるが、
-    # 植木算のような考え方が求められるので注意 (時刻が植木で移動量が間隔)。
-    # 例えば movement_records の中身を [(t0, dx0, dy0), (t1, dx1, dy1), ...] と表すとする。
-    # この時 dx1, dy1 進むのにかかった時間は t1 - t0 である。
-    # じゃあ dx0, dy0 進むのにかかった時間はというと、それ以前の記録が無いので算出できない。
-    records = reversed(movement_records)
-    first = next(records, None)
-    if first is None:
-        return fallback
-    time_end, prev_dx, prev_dy = first
-    time_start = time_end
-    total_dx = total_dy = 0.
-    deadline = time_end - time_window
-    for t, dx, dy in records:
-        time_start = t
-        total_dx += prev_dx
-        total_dy += prev_dy
-        if t < deadline:
-            break
-        prev_dx = dx
-        prev_dy = dy
 
-    duration = time_end - time_start
-    if duration <= 0.:
+    .. warning::
+        This function makes a copy of ``movement_records`` internally.
+        Avoid passing a very large sequence.
+    '''
+    movement_records = list(movement_records)
+    if not movement_records:
         return fallback
-    return total_dx / duration, total_dy / duration
+    time_end, last_x, last_y = movement_records.pop(-1)
+    deadline = time_end - time_window
+    for t, x, y in movement_records:
+        if t >= deadline:
+            break
+    else:
+        return fallback
+
+    duration = time_end - t
+    if duration <= 0:
+        return fallback
+    return ((last_x - x) / duration), ((last_y - y) / duration)
