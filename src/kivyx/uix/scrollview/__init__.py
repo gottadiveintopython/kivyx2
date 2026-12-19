@@ -3,6 +3,7 @@ __all__ = ("KXScrollView", "OverscrollPolicy", )
 from typing import TypedDict, Literal, TypeAlias, Self
 from functools import partial
 from contextlib import contextmanager, ExitStack, nullcontext
+from collections import deque
 
 from kivy.lang import Builder
 from kivy.clock import Clock
@@ -14,7 +15,7 @@ from kivy.properties import (
 )
 import asynckivy as ak
 
-from kivyx.utils import noop, record_touch_movement, compute_velocity
+from kivyx.utils import noop, compute_velocity
 from kivyx.touch_filters import is_opos_colliding
 from ._user_scrolling_effect import _clamp
 
@@ -99,7 +100,7 @@ class KXScrollView(Widget):
         "min_overscroll": 0.5,
         "spring_mass": 1.0,
         "spring_stiffness": 100.0,
-        "overscroll_resistance": 3,
+        "overscroll_resistance": 2,
     })
     '''
     * friction ... :attr:`kivy.effects.kinetic.KineticEffect.friction`
@@ -109,7 +110,7 @@ class KXScrollView(Widget):
     * spring_mass ... :attr:`kivy.effects.dampedscroll.DampedScrollEffect.spring_mass`
     * spring_stiffness ... :attr:`kivy.effects.dampedscroll.DampedScrollEffect.spring_stiffness`
     * overscroll_resistance ... A resistance coefficient applied during touch-driven overscrolling.
-      A larger value results in weaker resistance.
+      A larger value results in stronger resistance.
     '''
 
     do_scroll_x = BooleanProperty(True)
@@ -294,13 +295,16 @@ class KXScrollView(Widget):
             physics_params = self.physics_params
             ec(self._keep_updating_content_size_from_hint(c))
             if self.do_scroll_x:
-                self._user_scrolling_effect_x = \
-                    _get_user_scrolling_effect_func(physics_params, self.overscroll_policy_x)
+                self._apply_user_scrolling_distance_x = partial(
+                    _apply_user_scrolling_distance_x,
+                    self,
+                    _get_user_scrolling_effect(physics_params, self.overscroll_policy_x),
+                )
                 ec(self._keep_updating_bounds_x(c))
                 effect_x = Clock.create_trigger(partial(
                     self._apply_kinetic_scrolling_effect_x,
                     self,
-                    _get_kinetic_scrolling_effect_func(physics_params, self.overscroll_policy_x),
+                    _get_kinetic_scrolling_effect(physics_params, self.overscroll_policy_x),
                 ), 0, interval=True)
                 defer(effect_x.cancel)
                 self._cancel_kinetic_scroll_x = effect_x.cancel
@@ -312,13 +316,16 @@ class KXScrollView(Widget):
                 self._user_scrolling_effect_x = noop
                 ec(self._keep_updating_content_x_from_hint(c))
             if self.do_scroll_y:
-                self._user_scrolling_effect_y = \
-                    _get_user_scrolling_effect_func(physics_params, self.overscroll_policy_y)
+                self._apply_user_scrolling_distance_y = partial(
+                    _apply_user_scrolling_distance_y,
+                    self,
+                    _get_user_scrolling_effect(physics_params, self.overscroll_policy_y),
+                )
                 ec(self._keep_updating_bounds_y(c))
                 effect_y = Clock.create_trigger(partial(
                     self._apply_kinetic_scrolling_effect_y,
                     self,
-                    _get_kinetic_scrolling_effect_func(physics_params, self.overscroll_policy_y),
+                    _get_kinetic_scrolling_effect(physics_params, self.overscroll_policy_y),
                 ), 0, interval=True)
                 defer(effect_y.cancel)
                 self._cancel_kinetic_scroll_y = effect_y.cancel
@@ -383,8 +390,8 @@ class KXScrollView(Widget):
             return True
 
     @staticmethod
-    def _apply_kinetic_scrolling_effect_x(self: Self, effect_func, dt):
-        still_moving, self._velocity_x, self.content_x = effect_func(
+    def _apply_kinetic_scrolling_effect_x(self: Self, effect, dt):
+        still_moving, self._velocity_x, self.content_x = effect(
             self._velocity_x,
             self.content_x,
             self.content_min_x,
@@ -394,8 +401,8 @@ class KXScrollView(Widget):
         return still_moving
 
     @staticmethod
-    def _apply_kinetic_scrolling_effect_y(self: Self, effect_func, dt):
-        still_moving, self._velocity_y, self.content_y = effect_func(
+    def _apply_kinetic_scrolling_effect_y(self: Self, effect, dt):
+        still_moving, self._velocity_y, self.content_y = effect(
             self._velocity_y,
             self.content_y,
             self.content_min_y,
@@ -576,17 +583,19 @@ class KXScrollView(Widget):
         do_scroll_x = self.do_scroll_x
         do_scroll_y = self.do_scroll_y
 
-        with record_touch_movement(Window, touch, limit=10, include_initial=True) as movement_records:
-            async with ak.open_nursery() as nursery:
-                s = nursery.start
-                s(touch_up.wait(), close_on_finish=True)
-                s(ex_access.wait_for_someone_to_claim(), close_on_finish=True)
-                if do_scroll_x:
-                    h_swipe_tracker = s(ud["kivyx_gestures"]["horizontal_swipe"].wait(), close_on_finish=True)
-                if do_scroll_y:
-                    v_swipe_tracker = s(ud["kivyx_gestures"]["vertical_swipe"].wait(), close_on_finish=True)
-            if ex_access.has_been_claimed or touch_up.is_fired:
-                return
+        movement_records = deque(maxlen=10)
+        movement_records.append((touch.time_start, self.content_x, self.content_y))
+    
+        async with ak.open_nursery() as nursery:
+            s = nursery.start
+            s(touch_up.wait(), close_on_finish=True)
+            s(ex_access.wait_for_someone_to_claim(), close_on_finish=True)
+            if do_scroll_x:
+                h_swipe_tracker = s(ud["kivyx_gestures"]["horizontal_swipe"].wait(), close_on_finish=True)
+            if do_scroll_y:
+                v_swipe_tracker = s(ud["kivyx_gestures"]["vertical_swipe"].wait(), close_on_finish=True)
+        if ex_access.has_been_claimed or touch_up.is_fired:
+            return
 
         # Check whether the swipe gesture would scroll beyond the content boundaries.
         total_dy = touch.y - touch.oy
@@ -624,16 +633,16 @@ class KXScrollView(Widget):
             self._keep_clamping_content_y() if do_clamp_y else _nullctx,
             self._keep_clamping_content_x() if do_clamp_x else _nullctx,
         ):
-            calc_new_pos_x = self._user_scrolling_effect_x
-            calc_new_pos_y = self._user_scrolling_effect_y
+            apply_distance_x = self._apply_user_scrolling_distance_x
+            apply_distance_y = self._apply_user_scrolling_distance_y
+            append_record = movement_records.append
 
             # Apply the distance already traveled.
             if do_scroll_x:
-                self.content_x = calc_new_pos_x(
-                    self.width, self.content_x, self.content_min_x, self.content_max_x, total_dx)
+                apply_distance_x(total_dx)
             if do_scroll_y:
-                self.content_y = calc_new_pos_y(
-                    self.height, self.content_y, self.content_min_y, self.content_max_y, total_dy)
+                apply_distance_y(total_dy)
+            append_record((touch.time_update, self.content_x, self.content_y))
 
             # Scroll the content along with the touch
             async with ak.move_on_when(touch_up.wait()):
@@ -643,11 +652,10 @@ class KXScrollView(Widget):
                         while True:
                             await on_touch_move()
                             if do_scroll_x:
-                                self.content_x = calc_new_pos_x(
-                                    self.width, self.content_x, self.content_min_x, self.content_max_x, touch.dx)
+                                apply_distance_x(touch.dx)
                             if do_scroll_y:
-                                self.content_y = calc_new_pos_y(
-                                    self.height, self.content_y, self.content_min_y, self.content_max_y, touch.dy)
+                                apply_distance_y(touch.dy)
+                            append_record((touch.time_update, self.content_x, self.content_y))
                 finally:
                     self.is_user_scrolling = False
 
@@ -1011,7 +1019,7 @@ def _calc_velocity_needed_to_cover_distance(distance, friction, std_dt):
     return distance * friction / std_dt
 
 
-def _get_kinetic_scrolling_effect_func(physics_params, overscroll_policy):
+def _get_kinetic_scrolling_effect(physics_params, overscroll_policy):
     from . import _kinetic_scrolling_effect as mod
     p = physics_params
     match overscroll_policy:
@@ -1038,16 +1046,20 @@ def _get_kinetic_scrolling_effect_func(physics_params, overscroll_policy):
             )
 
 
-def _get_user_scrolling_effect_func(physics_params, overscroll_policy):
+def _get_user_scrolling_effect(physics_params, overscroll_policy):
     from . import _user_scrolling_effect as mod
-    p = physics_params
     match overscroll_policy:
         case "resist":
-            return partial(
-                mod.resist,
-                p["overscroll_resistance"],
-            )
+            return partial(mod.resist, physics_params["overscroll_resistance"])
         case "disallow":
             return mod.instant_clamp
         case _:  # "allow"
             return mod.unbounded
+
+
+def _apply_user_scrolling_distance_x(sv: KXScrollView, effect, distance):
+    sv.content_x = effect(sv.width, sv.content_x, sv.content_min_x, sv.content_max_x, distance)
+
+
+def _apply_user_scrolling_distance_y(sv: KXScrollView, effect, distance):
+    sv.content_y = effect(sv.height, sv.content_y, sv.content_min_y, sv.content_max_y, distance)

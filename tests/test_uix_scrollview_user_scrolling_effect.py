@@ -8,7 +8,7 @@ def test_the_farther_you_scroll_the_greater_the_resistance_gets():
     pos = 100
     diff = 20
     for _ in range(10):
-        new_pos = resist(resistance_coeff=1, dimension=100, pos=pos, min=0, max=100, distance=20)
+        new_pos = resist(overscroll_resistance=1, dimension=100, pos=pos, min=0, max=100, distance=20)
         new_diff = new_pos - pos
         assert new_diff < diff
         assert new_diff > 0
@@ -22,7 +22,7 @@ def test_the_farther_you_scroll_the_greater_the_resistance_gets_ver_negative():
     pos = -100
     diff = 20
     for _ in range(10):
-        new_pos = resist(resistance_coeff=1, dimension=100, pos=pos, min=-100, max=0, distance=-20)
+        new_pos = resist(overscroll_resistance=1, dimension=100, pos=pos, min=-100, max=0, distance=-20)
         new_diff = pos - new_pos
         assert new_diff < diff
         assert new_diff > 0
@@ -37,12 +37,12 @@ def test_if_the_total_distance_is_equal_then_the_result_should_be_same():
 
     pos = init_pos
     for distance in [10, 20, 30]:  # 10 + 20 + 30 == 60
-        pos = resist(resistance_coeff=1, dimension=100, pos=pos, min=0, max=100, distance=distance)
+        pos = resist(overscroll_resistance=1, dimension=100, pos=pos, min=0, max=100, distance=distance)
     result1 = pos
 
     pos = init_pos
     for distance in [20, 20, 20]:  # 20 + 20 + 20 == 60
-        pos = resist(resistance_coeff=1, dimension=100, pos=pos, min=0, max=100, distance=distance)
+        pos = resist(overscroll_resistance=1, dimension=100, pos=pos, min=0, max=100, distance=distance)
     result2 = pos
 
     assert pytest.approx(result1) == result2

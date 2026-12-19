@@ -14,7 +14,7 @@ def instant_clamp(dimension, pos, min, max, distance):
     return _clamp(pos + distance, min, max)
 
 
-def resist(math_log1p, math_expm1, resistance_coeff, dimension, pos, min, max, distance):
+def resist(math_log1p, math_expm1, overscroll_resistance, dimension, pos, min, max, distance):
     if not distance:
         return pos  # This is an accurate result
     if dimension <= 0:
@@ -63,8 +63,9 @@ def resist(math_log1p, math_expm1, resistance_coeff, dimension, pos, min, max, d
         abs_overscroll = pos - max
     else:
         abs_overscroll = 0
-    x = math_expm1(resistance_coeff * abs_overscroll / dimension) / resistance_coeff + abs_distance / dimension
-    abs_goal_overscroll = math_log1p(resistance_coeff * x) / resistance_coeff * dimension
+    r = overscroll_resistance
+    x = math_expm1(r * abs_overscroll / dimension) / r + abs_distance / dimension
+    abs_goal_overscroll = math_log1p(r * x) / r * dimension
     if distance_sign == 1:
         return max + abs_goal_overscroll
     else:
