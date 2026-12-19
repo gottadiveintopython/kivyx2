@@ -130,7 +130,7 @@ class ScrollViewConfigurator(BoxLayout):
     sv = ObjectProperty()
     name = StringProperty()
     TARGET_PROPERTIES = (
-        "disabled", "do_scroll_x", "do_scroll_y", "do_overscroll_x", "do_overscroll_y",
+        "disabled", "do_scroll_x", "do_scroll_y",
         "hbar_enabled", "vbar_enabled",
     )
 
