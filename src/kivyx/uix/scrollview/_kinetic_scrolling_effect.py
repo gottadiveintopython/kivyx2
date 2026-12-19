@@ -7,7 +7,7 @@ import math
 from functools import partial
 
 def unbounded(
-    friction_divided_by_std_dt, min_velocity, 
+    math_exp, neg_friction, min_velocity, 
     velocity, pos, min, max, dt,
 ):
     '''
@@ -15,8 +15,7 @@ def unbounded(
 
     :return: tuple of (still_moving: bool, new_velocity, new_pos)
     '''
-    total_force = velocity * friction_divided_by_std_dt * dt
-    velocity -= total_force
+    velocity *= math_exp(neg_friction * dt)
     pos += velocity * dt
 
     if -min_velocity <= velocity <= min_velocity:
@@ -26,7 +25,7 @@ def unbounded(
 
 
 def instant_clamp(
-    friction_divided_by_std_dt, min_velocity,
+    math_exp, neg_friction, min_velocity,
     velocity, pos, min, max, dt,
 ):
     '''
@@ -34,8 +33,7 @@ def instant_clamp(
 
     :return: tuple of (still_moving: bool, new_velocity, new_pos)
     '''
-    total_force = velocity * friction_divided_by_std_dt * dt
-    velocity -= total_force
+    velocity *= math_exp(neg_friction * dt)
     pos += velocity * dt
 
     if pos < min:
@@ -50,8 +48,8 @@ def instant_clamp(
 
 
 def spring_back(
-    math_sqrt, spring_mass, spring_stiffness, min_overscroll,
-    friction_divided_by_std_dt, min_velocity,
+    math_exp, math_sqrt, spring_mass, spring_stiffness, min_overscroll,
+    neg_friction, min_velocity,
     velocity, pos, min, max, dt,
 ):
     '''
@@ -94,8 +92,7 @@ def spring_back(
 
         velocity += acceleration * dt
     else:
-        friction_force = velocity * friction_divided_by_std_dt * dt
-        velocity -= friction_force
+        velocity *= math_exp(neg_friction * dt)
     pos += velocity * dt
 
     # Check for excessive bouncing
@@ -107,4 +104,6 @@ def spring_back(
     return True, velocity, pos
 
 
-spring_back = partial(spring_back, math.sqrt)
+unbounded = partial(unbounded, math.exp)
+instant_clamp = partial(instant_clamp, math.exp)
+spring_back = partial(spring_back, math.exp, math.sqrt)

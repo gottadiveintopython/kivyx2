@@ -94,8 +94,7 @@ class KXScrollView(Widget):
     '''
 
     physics_params: PhysicsParams = DictProperty({
-        "friction": 0.05,
-        "std_dt": 0.017,
+        "friction": 10.0,
         "min_velocity": 0.5,
         "min_overscroll": 0.5,
         "spring_mass": 1.0,
@@ -104,7 +103,6 @@ class KXScrollView(Widget):
     })
     '''
     * friction ... :attr:`kivy.effects.kinetic.KineticEffect.friction`
-    * std_dt ... :attr:`kivy.effects.kinetic.KineticEffect.std_dt`
     * min_velocity ... :attr:`kivy.effects.kinetic.KineticEffect.min_velocity`
     * min_overscroll ... :attr:`kivy.effects.dampedscroll.DampedScrollEffect.min_overscroll`
     * spring_mass ... :attr:`kivy.effects.dampedscroll.DampedScrollEffect.spring_mass`
@@ -1029,19 +1027,19 @@ def _get_kinetic_scrolling_effect(physics_params, overscroll_policy):
                 p["spring_mass"],
                 p["spring_stiffness"],
                 p["min_overscroll"],
-                p["friction"] / p["std_dt"],
+                -p["friction"],
                 p["min_velocity"],
             )
         case "disallow":
             return partial(
                 mod.instant_clamp,
-                p["friction"] / p["std_dt"],
+                -p["friction"],
                 p["min_velocity"],
             )
         case _:  # "allow"
             return partial(
                 mod.unbounded,
-                p["friction"] / p["std_dt"],
+                -p["friction"],
                 p["min_velocity"],
             )
 

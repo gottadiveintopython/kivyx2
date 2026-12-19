@@ -2,7 +2,7 @@ from functools import partial
 import pytest
 
 
-@pytest.mark.xfail(reason="Fix later", strict=True)
+# @pytest.mark.xfail(reason="Fix later", strict=True)
 def test_unbounded_effect_is_framerate_independent():
     from kivyx.uix.scrollview import KXScrollView
     from kivyx.uix.scrollview._kinetic_scrolling_effect import unbounded
@@ -10,7 +10,7 @@ def test_unbounded_effect_is_framerate_independent():
     p = KXScrollView.physics_params.defaultvalue.copy()
     unbounded = partial(
         unbounded,
-        friction_divided_by_std_dt=p["friction"] / p["std_dt"],
+        neg_friction=-p["friction"],
         min_velocity=p["min_velocity"],
         min=None, max=None,
     )
