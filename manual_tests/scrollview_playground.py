@@ -32,6 +32,7 @@ KV_CODE = '''
 
 <ScrollViewConfigurator>:
     orientation: 'vertical'
+    spacing: 4
     Label:
         text: root.name
         font_size: 20
@@ -52,10 +53,11 @@ KV_CODE = '''
         id: do_scroll_x
     HSep:
     Label:
-        text: 'do_overscroll_x'
+        text: "overscroll_policy_x"
         color: 0, 1, 0, 1
-    Switch:
-        id: do_overscroll_x
+    Spinner:
+        id: overscroll_policy_x
+        values: ["resist", "disallow", "allow"]
     HSep:
     Label:
         text: 'do_scroll_y'
@@ -64,10 +66,11 @@ KV_CODE = '''
         id: do_scroll_y
     HSep:
     Label:
-        text: 'do_overscroll_y'
+        text: 'overscroll_policy_y'
         color: 0, 1, 0, 1
-    Switch:
-        id: do_overscroll_y
+    Spinner:
+        id: overscroll_policy_y
+        values: ["resist", "disallow", "allow"]
     HSep:
     Label:
         text: 'hbar_enabled'
@@ -129,17 +132,23 @@ BoxLayout:
 class ScrollViewConfigurator(BoxLayout):
     sv = ObjectProperty()
     name = StringProperty()
-    TARGET_PROPERTIES = (
-        "disabled", "do_scroll_x", "do_scroll_y", "do_overscroll_x", "do_overscroll_y",
+    BOOLEAN_PROPERTIES = (
+        "disabled", "do_scroll_x", "do_scroll_y",
         "hbar_enabled", "vbar_enabled",
+    )
+    OPTION_PROPERTIES = (
+        "overscroll_policy_x", "overscroll_policy_y",
     )
 
     def on_kv_post(self, *args):
         ids = self.ids
         sv = self.sv
-        for prop in self.TARGET_PROPERTIES:
+        for prop in self.BOOLEAN_PROPERTIES:
             setattr(ids[prop], "active", getattr(sv, prop))
             ids[prop].fbind("active", sv.setter(prop))
+        for prop in self.OPTION_PROPERTIES:
+            ids[prop].text = getattr(sv, prop)
+            ids[prop].fbind("text", sv.setter(prop))
 
 
 class SampleApp(App):
