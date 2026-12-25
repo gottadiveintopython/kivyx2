@@ -25,8 +25,9 @@ class KivyRunner:
 
 
 @pytest.fixture()
-def kivy_runner():
+def kivy_runner(monkeypatch):
     from kivy.core.window import EventLoop, Window, stopTouchApp
+    import kivy.input.motionevent
 
     def clear_window_and_event_loop():
         for child in Window.children[:]:
@@ -59,7 +60,9 @@ def kivy_runner():
     clock.start_clock()
     context.push()
     runner = KivyRunner(window=Window, current_time=clock.time())
-    clock.time = partial(getattr, runner, "current_time")
+    get_current_time = partial(getattr, runner, "current_time")
+    clock.time = get_current_time
+    monkeypatch.setattr(kivy.input.motionevent, "time", get_current_time)
 
     # ensure our window is correctly created
     Window.create_window()
