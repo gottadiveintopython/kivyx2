@@ -21,3 +21,17 @@ def test_clock(kivy_runner):
     assert call_log == []
     kr.advance_frame(dt=0.7)
     assert call_log == approx([1.4])
+
+
+def test_UnitTestTouch_timestamps(kivy_runner):
+    from kivy.tests.common import UnitTestTouch
+    kr = kivy_runner
+    t = UnitTestTouch(0, 0)
+    assert t.time_start == t.time_update == kr.current_time
+    t.touch_down()
+    assert t.time_start == t.time_update == kr.current_time
+    t.touch_move(20, 50)
+    assert t.time_start == t.time_update == kr.current_time
+    kr.advance_frame(dt=10)
+    t.touch_move(40, 50)
+    assert t.time_start + 10 == t.time_update == kr.current_time
