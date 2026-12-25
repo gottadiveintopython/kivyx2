@@ -49,7 +49,7 @@
 </ul>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.anchor_x">
-<span class="sig-name descname"><span class="pre">anchor_x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'left'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'right'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.anchor_x" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">anchor_x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'left'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'right'</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'left'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.anchor_x" title="Link to this definition">¶</a></dt>
 <dd><p>This option is only meaningful when set to “right” and <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.do_scroll_x" title="kivyx.uix.scrollview.KXScrollView.do_scroll_x"><code class="xref py py-attr docutils literal notranslate"><span class="pre">do_scroll_x</span></code></a> is True.
 When this condition is met, KXScrollView behaves as follows:</p>
 <ul class="simple">
@@ -60,7 +60,7 @@ When this condition is met, KXScrollView behaves as follows:</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.anchor_y">
-<span class="sig-name descname"><span class="pre">anchor_y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'bottom'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'top'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.anchor_y" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">anchor_y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'bottom'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'top'</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bottom'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.anchor_y" title="Link to this definition">¶</a></dt>
 <dd><p>This option is only meaningful when set to “top” and <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.do_scroll_y" title="kivyx.uix.scrollview.KXScrollView.do_scroll_y"><code class="xref py py-attr docutils literal notranslate"><span class="pre">do_scroll_y</span></code></a> is True.
 When this condition is met, KXScrollView behaves as follows:</p>
 <ul class="simple">
@@ -72,13 +72,13 @@ When this condition is met, KXScrollView behaves as follows:</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.cancel_kinetic_scroll">
 <span class="sig-name descname"><span class="pre">cancel_kinetic_scroll</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.cancel_kinetic_scroll" title="Link to this definition">¶</a></dt>
-<dd><p>Cancels any ongoing kinetic scrolling.</p>
+<dd><p>Cancels any ongoing kinetic scroll.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.cancel_user_scroll">
 <span class="sig-name descname"><span class="pre">cancel_user_scroll</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.cancel_user_scroll" title="Link to this definition">¶</a></dt>
-<dd><p>Cancels any ongoing touch-driven scrolling.</p>
+<dd><p>Cancels any ongoing touch-driven scroll.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Do not cache this method, as its actual implementation is stored in <code class="docutils literal notranslate"><span class="pre">__dict__</span></code>
@@ -88,7 +88,7 @@ and changes at runtime.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.content">
-<span class="sig-name descname"><span class="pre">content</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://kivy.org/doc/master/api-kivy.uix.widget.html#kivy.uix.widget.Widget" title="(in Kivy v3.0.0.dev0)"><span class="pre">Widget</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.content" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">content</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Widget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.content" title="Link to this definition">¶</a></dt>
 <dd><p>(read-only)</p>
 </dd></dl>
 
@@ -119,55 +119,54 @@ and changes at runtime.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.content_pos">
 <span class="sig-name descname"><span class="pre">content_pos</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.content_pos" title="Link to this definition">¶</a></dt>
-<dd><p>(read-only) A <a class="reference external" href="https://kivy.org/doc/master/api-kivy.properties.html#kivy.properties.ReferenceListProperty" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReferenceListProperty</span></code></a> of
-(<a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.content_x" title="kivyx.uix.scrollview.KXScrollView.content_x"><code class="xref py py-attr docutils literal notranslate"><span class="pre">content_x</span></code></a> and <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.content_y" title="kivyx.uix.scrollview.KXScrollView.content_y"><code class="xref py py-attr docutils literal notranslate"><span class="pre">content_y</span></code></a>) properties.</p>
+<dd><p>A <a class="reference external" href="https://kivy.org/doc/master/api-kivy.properties.html#kivy.properties.ReferenceListProperty" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReferenceListProperty</span></code></a> of (<a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.content_x" title="kivyx.uix.scrollview.KXScrollView.content_x"><code class="xref py py-attr docutils literal notranslate"><span class="pre">content_x</span></code></a> and <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.content_y" title="kivyx.uix.scrollview.KXScrollView.content_y"><code class="xref py py-attr docutils literal notranslate"><span class="pre">content_y</span></code></a>) properties.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.content_x">
 <span class="sig-name descname"><span class="pre">content_x</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.content_x" title="Link to this definition">¶</a></dt>
-<dd><p>(read-only) The X position of the content relative to the KXScrollView.</p>
+<dd><p>The X position of the content relative to the KXScrollView.</p>
+<p>When you set this directly, no constraints are enforced. This means:</p>
+<ul class="simple">
+<li><p>The content’s X position can violate its <code class="docutils literal notranslate"><span class="pre">pos_hint</span></code> even when it should be respected
+(i.e. when <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.do_scroll_x" title="kivyx.uix.scrollview.KXScrollView.do_scroll_x"><code class="xref py py-attr docutils literal notranslate"><span class="pre">do_scroll_x</span></code></a> is False).</p></li>
+<li><p>The content’s X position can extend beyond its boundaries even when <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.overscroll_policy_x" title="kivyx.uix.scrollview.KXScrollView.overscroll_policy_x"><code class="xref py py-attr docutils literal notranslate"><span class="pre">overscroll_policy_x</span></code></a> is set to “disallow”.</p></li>
+</ul>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.content_y">
 <span class="sig-name descname"><span class="pre">content_y</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.content_y" title="Link to this definition">¶</a></dt>
-<dd><p>(read-only) The Y position of the content relative to the KXScrollView.</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.do_overscroll_x">
-<span class="sig-name descname"><span class="pre">do_overscroll_x</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.do_overscroll_x" title="Link to this definition">¶</a></dt>
-<dd><p>…</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.do_overscroll_y">
-<span class="sig-name descname"><span class="pre">do_overscroll_y</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.do_overscroll_y" title="Link to this definition">¶</a></dt>
-<dd><p>…</p>
+<dd><p>The Y position of the content relative to the KXScrollView.</p>
+<p>When you set this directly, no constraints are enforced. This means:</p>
+<ul class="simple">
+<li><p>The content’s Y position can violate its <code class="docutils literal notranslate"><span class="pre">pos_hint</span></code> even when it should be respected
+(i.e. when <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.do_scroll_y" title="kivyx.uix.scrollview.KXScrollView.do_scroll_y"><code class="xref py py-attr docutils literal notranslate"><span class="pre">do_scroll_y</span></code></a> is False).</p></li>
+<li><p>The content’s Y position can extend beyond its boundaries even when <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.overscroll_policy_y" title="kivyx.uix.scrollview.KXScrollView.overscroll_policy_y"><code class="xref py py-attr docutils literal notranslate"><span class="pre">overscroll_policy_y</span></code></a> is set to “disallow”.</p></li>
+</ul>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.do_scroll_x">
-<span class="sig-name descname"><span class="pre">do_scroll_x</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.do_scroll_x" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">do_scroll_x</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.do_scroll_x" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference external" href="https://kivy.org/doc/master/api-kivy.uix.scrollview.html#kivy.uix.scrollview.ScrollView.do_scroll_x" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kivy.uix.scrollview.ScrollView.do_scroll_x</span></code></a></p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.do_scroll_y">
-<span class="sig-name descname"><span class="pre">do_scroll_y</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.do_scroll_y" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">do_scroll_y</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.do_scroll_y" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference external" href="https://kivy.org/doc/master/api-kivy.uix.scrollview.html#kivy.uix.scrollview.ScrollView.do_scroll_y" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kivy.uix.scrollview.ScrollView.do_scroll_y</span></code></a></p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.hbar_color">
-<span class="sig-name descname"><span class="pre">hbar_color</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.hbar_color" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">hbar_color</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'#CCCCCC77'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.hbar_color" title="Link to this definition">¶</a></dt>
 <dd><p>…</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.hbar_enabled">
-<span class="sig-name descname"><span class="pre">hbar_enabled</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.hbar_enabled" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">hbar_enabled</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.hbar_enabled" title="Link to this definition">¶</a></dt>
 <dd><p>…</p>
 </dd></dl>
 
@@ -179,13 +178,13 @@ and changes at runtime.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.hbar_length_min">
-<span class="sig-name descname"><span class="pre">hbar_length_min</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.hbar_length_min" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">hbar_length_min</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'10dp'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.hbar_length_min" title="Link to this definition">¶</a></dt>
 <dd><p>…</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.hbar_thickness">
-<span class="sig-name descname"><span class="pre">hbar_thickness</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.hbar_thickness" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">hbar_thickness</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'10dp'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.hbar_thickness" title="Link to this definition">¶</a></dt>
 <dd><p>…</p>
 </dd></dl>
 
@@ -209,36 +208,27 @@ To move it to the top, do the following:</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.is_user_scrolling">
-<span class="sig-name descname"><span class="pre">is_user_scrolling</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.is_user_scrolling" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">is_user_scrolling</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.is_user_scrolling" title="Link to this definition">¶</a></dt>
 <dd><p>(read-only)
 Whether the KXScrollView is currently being scrolled through direct touch input.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.kinetic_params">
-<span class="sig-name descname"><span class="pre">kinetic_params</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">KineticParams</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.kinetic_params" title="Link to this definition">¶</a></dt>
-<dd><p>DictProperty(defaultvalue=0, rebind=False, <a href="#id1"><span class="problematic" id="id2">**</span></a>kw)</p>
-<p>Property that represents a dict.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><cite>defaultvalue</cite>: dict, defaults to {}</dt><dd><p>Specifies the default value of the property.</p>
-</dd>
-<dt><cite>rebind</cite>: bool, defaults to False</dt><dd><p>See <code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectProperty</span></code> for details.</p>
-</dd>
-</dl>
-</dd>
-</dl>
-<div class="versionchanged">
-<p><span class="versionmodified changed">Changed in version 1.9.0: </span><cite>rebind</cite> has been introduced.</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Similar to <code class="xref py py-class docutils literal notranslate"><span class="pre">ListProperty</span></code>, when assigning a dict to a
-<code class="xref py py-class docutils literal notranslate"><span class="pre">DictProperty</span></code>, the dict stored in the property is a shallow copy of the
-dict and not the original dict. See <code class="xref py py-class docutils literal notranslate"><span class="pre">ListProperty</span></code> for details.</p>
-</div>
+<dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.overscroll_policy_x">
+<span class="sig-name descname"><span class="pre">overscroll_policy_x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#kivyx.uix.scrollview.OverscrollPolicy" title="kivyx.uix.scrollview.OverscrollPolicy"><span class="pre">OverscrollPolicy</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'resist'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.overscroll_policy_x" title="Link to this definition">¶</a></dt>
+<dd><p>…</p>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.overscroll_policy_y">
+<span class="sig-name descname"><span class="pre">overscroll_policy_y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#kivyx.uix.scrollview.OverscrollPolicy" title="kivyx.uix.scrollview.OverscrollPolicy"><span class="pre">OverscrollPolicy</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'resist'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.overscroll_policy_y" title="Link to this definition">¶</a></dt>
+<dd><p>…</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.physics_params">
+<span class="sig-name descname"><span class="pre">physics_params</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#kivyx.uix.scrollview.PhysicsParams" title="kivyx.uix.scrollview.PhysicsParams"><span class="pre">PhysicsParams</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'friction':</span> <span class="pre">5.0,</span> <span class="pre">'min_overscroll':</span> <span class="pre">0.5,</span> <span class="pre">'min_velocity':</span> <span class="pre">0.5,</span> <span class="pre">'overscroll_resistance':</span> <span class="pre">2,</span> <span class="pre">'spring_mass':</span> <span class="pre">1.0,</span> <span class="pre">'spring_stiffness':</span> <span class="pre">100.0}</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.physics_params" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.scroll_by_distance">
@@ -252,11 +242,16 @@ dict and not the original dict. See <code class="xref py py-class docutils liter
 </ul>
 </dd>
 </dl>
-<p>This method cancels any ongoing touch-driven scrolling.
+<p>This method cancels any ongoing touch-driven scroll.
 To avoid this, check <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.is_user_scrolling" title="kivyx.uix.scrollview.KXScrollView.is_user_scrolling"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_user_scrolling</span></code></a> before calling it:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="ow">not</span> <span class="n">sv</span><span class="o">.</span><span class="n">is_user_scrolling</span><span class="p">:</span>
     <span class="n">sv</span><span class="o">.</span><span class="n">scroll_by_distance</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
 </pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This method does not work accurately if <code class="docutils literal notranslate"><span class="pre">overscroll_policy_x(y)</span></code> is set to <code class="docutils literal notranslate"><span class="pre">&quot;resist&quot;</span></code>
+and overscrolling is in progress.</p>
 </div>
 </dd></dl>
 
@@ -272,11 +267,10 @@ To avoid this, check <a class="reference internal" href="#kivyx.uix.scrollview.K
 </ul>
 </dd>
 </dl>
-<p>This method cancels any ongoing touch-driven scrolling.
-To avoid this, check <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.is_user_scrolling" title="kivyx.uix.scrollview.KXScrollView.is_user_scrolling"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_user_scrolling</span></code></a> before calling it:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="ow">not</span> <span class="n">sv</span><span class="o">.</span><span class="n">is_user_scrolling</span><span class="p">:</span>
-    <span class="n">sv</span><span class="o">.</span><span class="n">scroll_to_pos</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
-</pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This method inherits the caveats of <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.scroll_by_distance" title="kivyx.uix.scrollview.KXScrollView.scroll_by_distance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scroll_by_distance()</span></code></a>,
+as it relies on that method internally.</p>
 </div>
 </dd></dl>
 
@@ -286,26 +280,25 @@ To avoid this, check <a class="reference internal" href="#kivyx.uix.scrollview.K
 <dd><p>Adjusts the kinetic scroll momentum to bring <code class="docutils literal notranslate"><span class="pre">target</span></code> into view.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>target</strong> (<a class="reference external" href="https://kivy.org/doc/master/api-kivy.uix.widget.html#kivy.uix.widget.Widget" title="(in Kivy v3.0.0.dev0)"><em>Widget</em></a>) – A child or descendant of the <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.content" title="kivyx.uix.scrollview.KXScrollView.content"><code class="xref py py-attr docutils literal notranslate"><span class="pre">content</span></code></a>.</p>
+<dd class="field-odd"><p><strong>target</strong> (<a class="reference external" href="https://kivy.org/doc/master/api-kivy.uix.widget.html#kivy.uix.widget.Widget" title="(in Kivy v3.0.0.dev0)"><em>kivy.uix.widget.Widget</em></a>) – A child or descendant of the <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.content" title="kivyx.uix.scrollview.KXScrollView.content"><code class="xref py py-attr docutils literal notranslate"><span class="pre">content</span></code></a>.</p>
 </dd>
 </dl>
-<p>This method cancels any ongoing touch-driven scrolling.
-To avoid this, check <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.is_user_scrolling" title="kivyx.uix.scrollview.KXScrollView.is_user_scrolling"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_user_scrolling</span></code></a> before calling it:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="ow">not</span> <span class="n">scrollview</span><span class="o">.</span><span class="n">is_user_scrolling</span><span class="p">:</span>
-    <span class="n">scrollview</span><span class="o">.</span><span class="n">scroll_to_widget</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
-</pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This method inherits the caveats of <a class="reference internal" href="#kivyx.uix.scrollview.KXScrollView.scroll_by_distance" title="kivyx.uix.scrollview.KXScrollView.scroll_by_distance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scroll_by_distance()</span></code></a>,
+as it relies on that method internally.</p>
 </div>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.vbar_color">
-<span class="sig-name descname"><span class="pre">vbar_color</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.vbar_color" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">vbar_color</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'#CCCCCC77'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.vbar_color" title="Link to this definition">¶</a></dt>
 <dd><p>…</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.vbar_enabled">
-<span class="sig-name descname"><span class="pre">vbar_enabled</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.vbar_enabled" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">vbar_enabled</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.vbar_enabled" title="Link to this definition">¶</a></dt>
 <dd><p>…</p>
 </dd></dl>
 
@@ -317,13 +310,13 @@ To avoid this, check <a class="reference internal" href="#kivyx.uix.scrollview.K
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.vbar_length_min">
-<span class="sig-name descname"><span class="pre">vbar_length_min</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.vbar_length_min" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">vbar_length_min</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'10dp'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.vbar_length_min" title="Link to this definition">¶</a></dt>
 <dd><p>…</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.vbar_thickness">
-<span class="sig-name descname"><span class="pre">vbar_thickness</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.vbar_thickness" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">vbar_thickness</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'10dp'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.vbar_thickness" title="Link to this definition">¶</a></dt>
 <dd><p>…</p>
 </dd></dl>
 
@@ -346,11 +339,44 @@ To move it to the right, do the following:</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.wheel2velocity_ratio">
-<span class="sig-name descname"><span class="pre">wheel2velocity_ratio</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.wheel2velocity_ratio" title="Link to this definition">¶</a></dt>
-<dd><p><a class="reference external" href="https://kivy.org/doc/master/api-kivy.uix.scrollview.html#kivy.uix.scrollview.ScrollView.smooth_scroll_end" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kivy.uix.scrollview.ScrollView.smooth_scroll_end</span></code></a></p>
+<dt class="sig sig-object py" id="kivyx.uix.scrollview.KXScrollView.wheel_scroll_velocity">
+<span class="sig-name descname"><span class="pre">wheel_scroll_velocity</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'800dp'</span></span><a class="headerlink" href="#kivyx.uix.scrollview.KXScrollView.wheel_scroll_velocity" title="Link to this definition">¶</a></dt>
+<dd><p>Determines the scrolling velocity (in pixels per second) produced by a single mouse wheel action.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="kivyx.uix.scrollview.OverscrollPolicy">
+<span class="sig-name descname"><span class="pre">OverscrollPolicy</span></span><a class="headerlink" href="#kivyx.uix.scrollview.OverscrollPolicy" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>“allow”</p></li>
+<li><p>“resist” - Behaves like <a class="reference external" href="https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html#kivy.effects.dampedscroll.DampedScrollEffect" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DampedScrollEffect</span></code></a></p></li>
+<li><p>“disallow” - Behaves like <a class="reference external" href="https://kivy.org/doc/master/api-kivy.effects.scroll.html#kivy.effects.scroll.ScrollEffect" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScrollEffect</span></code></a></p></li>
+</ul>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘allow’, ‘disallow’, ‘resist’]</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="kivyx.uix.scrollview.PhysicsParams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PhysicsParams</span></span><a class="headerlink" href="#kivyx.uix.scrollview.PhysicsParams" title="Link to this definition">¶</a></dt>
+<dd><p>A subclass of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypedDict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypedDict</span></code></a>.</p>
+<ul class="simple">
+<li><p><strong>friction</strong> … The friction coefficient applied during kinetic scroll.
+Higher values result in stronger friction.
+Must be &gt;= 1.</p></li>
+<li><p><strong>min_velocity</strong> … <a class="reference external" href="https://kivy.org/doc/master/api-kivy.effects.kinetic.html#kivy.effects.kinetic.KineticEffect.min_velocity" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kivy.effects.kinetic.KineticEffect.min_velocity</span></code></a>.
+Must be &gt; 0.</p></li>
+<li><p><strong>min_overscroll</strong> … <a class="reference external" href="https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html#kivy.effects.dampedscroll.DampedScrollEffect.min_overscroll" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kivy.effects.dampedscroll.DampedScrollEffect.min_overscroll</span></code></a>.
+Must be &gt; 0.</p></li>
+<li><p><strong>spring_mass</strong> … <a class="reference external" href="https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html#kivy.effects.dampedscroll.DampedScrollEffect.spring_mass" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kivy.effects.dampedscroll.DampedScrollEffect.spring_mass</span></code></a>.
+Must be &gt; 0.</p></li>
+<li><p><strong>spring_stiffness</strong> … <a class="reference external" href="https://kivy.org/doc/master/api-kivy.effects.dampedscroll.html#kivy.effects.dampedscroll.DampedScrollEffect.spring_stiffness" title="(in Kivy v3.0.0.dev0)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kivy.effects.dampedscroll.DampedScrollEffect.spring_stiffness</span></code></a>.
+Must be &gt; 0.</p></li>
+<li><p><strong>overscroll_resistance</strong> … The resistance coefficient applied during touch-driven scroll.
+Higher values result in stronger resistance.
+Must be &gt;= 1.</p></li>
+</ul>
 </dd></dl>
 
 </section>

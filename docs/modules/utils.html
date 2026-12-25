@@ -69,7 +69,7 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>movement_records</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Reversible" title="(in Python v3.15)"><em>Reversible</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>]</em><em>]</em>) – Movement records in chronological order, each consisting of <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">dx,</span> <span class="pre">dy)</span></code>.</p></li>
+<li><p><strong>movement_records</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><em>Iterable</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>]</em><em>]</em>) – Movement records in chronological order, each consisting of <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">x,</span> <span class="pre">y)</span></code>.</p></li>
 <li><p><strong>time_window</strong> – The maximum time interval (in seconds) to consider for computing the velocity.
 Only records within this time window from the most recent record are used.</p></li>
 </ul>
@@ -78,6 +78,11 @@ Only records within this time window from the most recent record are used.</p></
 <dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>]</p>
 </dd>
 </dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This function makes a copy of <code class="docutils literal notranslate"><span class="pre">movement_records</span></code> internally.
+Avoid passing a very large sequence.</p>
+</div>
 </dd></dl>
 
 <dl class="py function">
@@ -144,7 +149,7 @@ will be cancelled, and the library will ignore any further motion of that touch.
 <span class="sig-name descname"><span class="pre">record_touch_movement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event_receiver</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">touch</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#kivyx.utils.record_touch_movement" title="Link to this definition">¶</a></dt>
 <dd><p>Returns a context manager that records the movement of the specified touch.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">record_touch_movement</span><span class="p">(</span><span class="n">widget</span><span class="p">,</span> <span class="n">touch</span><span class="p">)</span> <span class="k">as</span> <span class="n">records</span><span class="p">:</span>
-    <span class="c1"># records will contain tuples of (time, dx, dy) for each movement of the touch</span>
+    <span class="c1"># records will contain tuples of (time, x, y) for each movement of the touch</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
