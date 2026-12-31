@@ -51,9 +51,9 @@ def enable_sticky_scroll(sv: KXScrollView, sticky_widget):
 
         overlay = InstructionGroup()
         overlay.add(translate := Translate())
-        # We need to be careful here because we are violating the single ownership model of Kivy graphics tree:
+        # We need to be careful here because we are violating the single-ownership model of Kivy's graphics tree:
         # 'sticky_widget.canvas' belongs to 'overlay' in addtion to its origianl parent.
-        # To avoid overwriting 'sticky_widget.canvas.parent', we need to directly manipulate the children list.
+        # To avoid overwriting 'sticky_widget.canvas.parent', we need to manipulate the children list directly.
         # https://github.com/kivy/kivy/issues/9220
         overlay.children.append(sticky_widget.canvas)
         defer(overlay.children.remove, sticky_widget.canvas)
