@@ -51,34 +51,35 @@ def enable_sticky_scroll(sv: KXScrollView, sticky_widget):
 
         overlay = InstructionGroup()
         overlay.add(translate := Translate())
-
-        # To avoid overwriting 'sticky_widget.canvas.parent', directly manipulates the children list.
+        # We need to be careful here because we are violating the single ownership model of Kivy graphics tree:
+        # 'sticky_widget.canvas' belongs to 'overlay' in addtion to its origianl parent.
+        # To avoid overwriting 'sticky_widget.canvas.parent', we need to directly manipulate the children list.
         # https://github.com/kivy/kivy/issues/9220
         overlay.children.append(sticky_widget.canvas)
         defer(overlay.children.remove, sticky_widget.canvas)
         overlay.add(translate_back := Translate())
 
-        overlay_parent = sv.canvas.after
-        # overlay_parent.add(overlay)
-        defer(overlay_parent.remove, overlay)
+        draw_target = sv.canvas.after
+        # draw_target.add(overlay)
+        defer(draw_target.remove, overlay)
 
-        f = partial(_update_overlay, sv, overlay_parent, sticky_widget, overlay, translate, translate_back)
+        f = partial(_update_overlay, sv, draw_target, sticky_widget, overlay, translate, translate_back)
         with pyle.throttle_rule(f, eager=True, delay=-1):
             yield
 
 
-def _update_overlay(sv: KXScrollView, overlay_parent, sticky_widget, overlay, translate, translate_back, dt):
-    displayed = overlay in overlay_parent.children
+def _update_overlay(sv: KXScrollView, draw_target: InstructionGroup, sticky_widget, overlay, translate, translate_back, dt):
+    currently_displayed = overlay in draw_target.children
     if sticky_widget.top + sv.content_y > sv.height:
-        if not displayed:
+        if not currently_displayed:
             print("start sticking")
-            overlay_parent.add(overlay)
+            draw_target.add(overlay)
         offset_y = sv.top - sticky_widget.top
         translate.y = offset_y
         translate_back.y = -offset_y
-    elif displayed:
+    elif currently_displayed:
         print("stop sticking")
-        overlay_parent.remove(overlay)
+        draw_target.remove(overlay)
 
 
 if __name__ == "__main__":
